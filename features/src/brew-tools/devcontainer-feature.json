@@ -1,17 +1,12 @@
 {
   "id": "brew-tools",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "Personal brew tools",
   "mounts": [
     {
       "type": "volume",
-      "source": "devtools-brew-arm64",
-      "target": "/opt/devtools/arm64"
-    },
-    {
-      "type": "volume",
-      "source": "devtools-brew-amd64",
-      "target": "/opt/devtools/amd64"
+      "source": "devtools-brew",
+      "target": "/home/linuxbrew/.linuxbrew"
     }
   ],
   "containerEnv": {
