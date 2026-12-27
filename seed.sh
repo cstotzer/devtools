@@ -43,6 +43,9 @@ COPYFILE_DISABLE=1 tar -C "$HERE" -cf - "${files[@]}" | docker run --rm -i --pla
     brew update
     # First, so the tools do not depend on the glibc of each dev container
     brew install glibc
+    # The brewed glibc ignores system libraries, so C++ tools such as
+    # gitstatusd need libstdc++ from here
+    brew install gcc
     brew bundle --file=/tmp/seed/Brewfile
     brew upgrade
     brew cleanup
@@ -53,4 +56,19 @@ COPYFILE_DISABLE=1 tar -C "$HERE" -cf - "${files[@]}" | docker run --rm -i --pla
     else
       git clone --depth=1 https://github.com/ohmyzsh/ohmyzsh.git "$omz"
     fi
+
+    echo "==> Checking for missing libraries"
+    prefix=/home/linuxbrew/.linuxbrew
+    failed=0
+    for f in "$prefix"/bin/* \
+      "$prefix"/share/powerlevel10k/gitstatus/usrbin/gitstatusd; do
+      [ "$(head -c 4 "$f" 2>/dev/null | tail -c 3)" = ELF ] || continue
+      if "$prefix/lib/ld.so" --list "$f" 2>&1 |
+        grep -E "not found|cannot open shared object"; then
+        echo "    needed by $f"
+        failed=1
+      fi
+    done
+    [ "$failed" = 0 ] || { echo "Some tools will not start" >&2; exit 1; }
+    echo "All tools find their libraries"
   '
