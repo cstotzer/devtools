@@ -1,9 +1,10 @@
 {
   "id": "brew-tools",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "name": "Personal brew tools",
   "mounts": [
-    "type=volume,source=devtools-brew,target=/home/linuxbrew/.linuxbrew,readonly"
+    "type=volume,source=devtools-brew,target=/home/linuxbrew/.linuxbrew,readonly",
+    "type=volume,source=devtools-history-${devcontainerId},target=/var/lib/devtools-history"
   ],
   "containerEnv": {
     "PATH": "${PATH}:/home/linuxbrew/.linuxbrew/bin"
